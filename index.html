@@ -1,152 +1,291 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Stock Scanner</title>
-
+<meta name="theme-color" content="#10141c">
+<title>JESSE — Daily Stock Screener</title>
 <style>
+:root {
+    color-scheme: dark;
+    --bg: #000000;
+    --panel: #171e29;
+    --line: #293545;
+    --text: #e8edf5;
+    --muted: #91a0b5;
+    --accent: #d6b77a;
+    --green: #53d6a0;
+}
+* { box-sizing: border-box; }
 body {
-    background: #10141c;
-    color: #e8edf5;
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 25px;
+    padding: 34px 22px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
-.container {
-    max-width: 1100px;
-    margin: auto;
+.container { max-width: 1080px; margin: 0 auto; }
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 0 25px;
+    border-bottom: 1px solid var(--line);
 }
-h1 { color: #fff; }
-.info {
-    color: #9ba9bd;
-    margin-bottom: 20px;
+.portrait {
+    width: 82px;
+    height: 82px;
+    flex: 0 0 82px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 34% center;
+    border: 2px solid #344154;
+    background: #08c2e6;
 }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 25px;
+.brand-name {
+    margin: 0;
+    color: #f4f6fa;
+    font-size: clamp(29px, 5vw, 39px);
+    line-height: 1;
+    font-weight: 650;
+    letter-spacing: .16em;
 }
-th, td {
-    padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid #293342;
+.subtitle {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .19em;
+    text-transform: uppercase;
 }
-th { color: #8fa9c9; }
-tr:hover { background: #1b2533; }
-.green { color: #36d399; }
-.red { color: #ff7070; }
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 20px 0 27px;
+}
 .status {
-    padding: 15px;
-    background: #1b2533;
-    border-radius: 8px;
-    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
 }
-input {
-    padding: 10px;
-    background: #1b2533;
-    border: 1px solid #39485b;
-    color: white;
-    border-radius: 5px;
-    width: 220px;
-}
+.status strong { color: #dce4ef; font-weight: 500; }
 button {
-    padding: 10px 18px;
-    background: #2476d2;
-    color: white;
-    border: 0;
-    border-radius: 5px;
+    border: 1px solid #3a485b;
+    border-radius: 6px;
+    padding: 9px 14px;
+    color: #e8edf5;
+    background: #1b2533;
+    font: inherit;
+    font-size: 12px;
     cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+button:hover { background: #253247; border-color: #64758d; }
+button:disabled { opacity: .55; cursor: wait; }
+.market { margin-top: 29px; }
+.market-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+.market-heading h2 {
+    margin: 0;
+    color: #e9edf4;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .13em;
+}
+.count { color: #77869a; font-size: 12px; }
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(23, 30, 41, .55);
+}
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th, td {
+    padding: 14px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(55, 69, 88, .58);
+    font-size: 13px;
+    white-space: nowrap;
+}
+th {
+    color: #9eacc0;
+    background: rgba(28, 38, 52, .72);
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+td { color: #dce4ee; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(46, 61, 81, .25); }
+.symbol { color: #c5d2e3; font-weight: 600; }
+.price { font-variant-numeric: tabular-nums; }
+.empty {
+    padding: 22px 15px;
+    color: #8190a4;
+    text-align: center;
+    font-size: 13px;
+}
+footer {
+    margin-top: 34px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    color: #647287;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: .04em;
+}
+@media (max-width: 560px) {
+    body { padding: 23px 14px 34px; }
+    header { gap: 14px; }
+    .portrait { width: 68px; height: 68px; flex-basis: 68px; }
+    .toolbar { align-items: flex-start; }
+    .status { font-size: 12px; }
+    button { padding: 8px 10px; }
+    th, td { padding: 12px 11px; }
 }
 </style>
 </head>
-
 <body>
 <div class="container">
+    <header>
+        <img class="portrait" src="jessepic.png" alt="Ritratto di Jesse Livermore">
+        <div>
+            <h1 class="brand-name">JESSE</h1>
+            <p class="subtitle">Daily Stock Screener</p>
+        </div>
+    </header>
 
-<h1>DAILY STOCK SCANNER</h1>
-<div class="info">USA + EUROPA | EMA 20 + MACD 12,26,9</div>
+    <div class="toolbar">
+        <div class="status" id="status" aria-live="polite">Caricamento dei risultati…</div>
+        <button id="refresh" type="button" onclick="loadData()">Aggiorna</button>
+    </div>
 
-<input id="filter" placeholder="Cerca ticker o azienda...">
-<button onclick="loadData()">Aggiorna</button>
+    <section class="market">
+        <div class="market-heading">
+            <h2>USA</h2>
+            <span class="count" id="usa-count">0 titoli</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>Azienda</th><th>Ticker</th><th>Prezzo</th><th>Prezzo EUR</th><th>Data</th>
+                </tr></thead>
+                <tbody id="usa-results"></tbody>
+            </table>
+        </div>
+    </section>
 
-<div class="status" id="status">Caricamento...</div>
+    <section class="market">
+        <div class="market-heading">
+            <h2>EUROPA</h2>
+            <span class="count" id="eu-count">0 titoli</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>Azienda</th><th>Ticker</th><th>Prezzo</th><th>Prezzo EUR</th><th>Data</th>
+                </tr></thead>
+                <tbody id="eu-results"></tbody>
+            </table>
+        </div>
+    </section>
 
-<table>
-<thead>
-<tr>
-<th>Titolo</th>
-<th>Ticker</th>
-<th>Prezzo</th>
-<th>Prezzo EUR</th>
-<th>EMA 20</th>
-<th>MACD</th>
-<th>Data</th>
-</tr>
-</thead>
-<tbody id="results"></tbody>
-</table>
-
+    <footer>JESSE · Daily Stock Screener</footer>
 </div>
 
 <script>
 let allResults = [];
 
-async function loadData() {
-    try {
-        const response = await fetch(
-            "results.json?t=" + Date.now()
-        );
+const europeanSuffixes = [
+    ".L", ".DE", ".PA", ".MI", ".AS", ".BR", ".MC", ".SW",
+    ".ST", ".CO", ".HE", ".OL", ".VI", ".IR", ".LS", ".WA",
+    ".F", ".BE", ".HM", ".MU", ".SG", ".AT", ".DU"
+];
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+    }[char]));
+}
+
+function isEuropean(item) {
+    const symbol = String(item.symbol || "").toUpperCase().trim();
+    const market = String(item.market || item.exchange || item.country || "").toLowerCase();
+
+    if (/(europe|europa|uk|united kingdom|germany|france|italy|spain|switzerland|netherlands|belgium|sweden|denmark|finland|norway|austria|ireland|portugal|poland)/.test(market)) {
+        return true;
+    }
+    if (/(^|[^a-z])(usa|us|united states|nasdaq|nyse|amex)([^a-z]|$)/.test(market)) {
+        return false;
+    }
+    return europeanSuffixes.some(suffix => symbol.endsWith(suffix));
+}
+
+function renderTable(elementId, items) {
+    const tbody = document.getElementById(elementId);
+    if (!items.length) {
+        tbody.innerHTML = '<tr><td class="empty" colspan="5">Nessun risultato al momento.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = items.map(item => `
+        <tr>
+            <td>${escapeHTML(item.name)}</td>
+            <td class="symbol">${escapeHTML(item.symbol)}</td>
+            <td class="price">${escapeHTML(item.price)} ${escapeHTML(item.currency)}</td>
+            <td class="price">${escapeHTML(item.price_eur)} €</td>
+            <td>${escapeHTML(item.date)}</td>
+        </tr>
+    `).join("");
+}
+
+async function loadData() {
+    const status = document.getElementById("status");
+    const button = document.getElementById("refresh");
+    button.disabled = true;
+    status.textContent = "Aggiornamento dei risultati…";
+
+    try {
+        const response = await fetch("results.json?t=" + Date.now(), { cache: "no-store" });
         if (!response.ok) throw new Error("Dati non disponibili");
 
         const data = await response.json();
-        allResults = data.results || [];
+        allResults = Array.isArray(data.results) ? data.results : [];
 
-        document.getElementById("status").innerHTML =
-            "Aggiornamento: " + data.updated +
-            "<br>Titoli nell'universo: " + data.total_found +
-            "<br>Titoli analizzati: " + data.checked +
-            "<br>Errori: " + data.errors +
-            "<br>Segnali trovati: " + data.total_found * 0 +
-            allResults.length +
-            "<br>Scansione completa: " +
-            (data.complete ? "SÌ" : "NO");
+        const european = allResults.filter(isEuropean);
+        const usa = allResults.filter(item => !isEuropean(item));
 
-        renderResults();
+        renderTable("usa-results", usa);
+        renderTable("eu-results", european);
 
+        document.getElementById("usa-count").textContent =
+            usa.length + (usa.length === 1 ? " titolo" : " titoli");
+        document.getElementById("eu-count").textContent =
+            european.length + (european.length === 1 ? " titolo" : " titoli");
+
+        const updated = data.updated ? escapeHTML(data.updated) : "Non disponibile";
+        const checked = Number.isFinite(Number(data.checked)) ? Number(data.checked) : "—";
+        const errors = Number(data.errors) || 0;
+
+        status.innerHTML =
+            '<strong>Ultimo aggiornamento:</strong> ' + updated +
+            '<br><strong>Titoli analizzati:</strong> ' + checked +
+            '<br><strong>Risultati:</strong> ' + allResults.length +
+            (errors > 0 ? '<br><strong>Segnalazioni tecniche:</strong> ' + errors : '') +
+            '<br><strong>Scansione:</strong> ' + (data.complete ? "completata" : "parziale");
     } catch (error) {
-        document.getElementById("status").innerText =
-            "Errore: " + error.message;
+        status.textContent = "Impossibile caricare i risultati: " + error.message;
+    } finally {
+        button.disabled = false;
     }
 }
-
-function renderResults() {
-    const filter = document.getElementById("filter")
-        .value.toLowerCase();
-
-    const filtered = allResults.filter(item =>
-        item.symbol.toLowerCase().includes(filter) ||
-        item.name.toLowerCase().includes(filter)
-    );
-
-    document.getElementById("results").innerHTML =
-        filtered.map(item => `
-        <tr>
-            <td>${item.name}</td>
-            <td>${item.symbol}</td>
-            <td>${item.price} ${item.currency}</td>
-            <td>${item.price_eur} €</td>
-            <td class="green">CROSS UP</td>
-            <td class="green">CROSS UP</td>
-            <td>${item.date}</td>
-        </tr>
-        `).join("");
-}
-
-document.getElementById("filter")
-    .addEventListener("input", renderResults);
 
 loadData();
 </script>
