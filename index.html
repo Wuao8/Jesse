@@ -181,6 +181,37 @@ footer {
     button { padding: 8px 10px; }
     th, td { padding: 12px 11px; }
 }
+
+    /* INDICATORE SCORRIMENTO MOBILE */
+@media screen and (max-width: 700px) {
+
+    .market-heading::after {
+        content: "SCORRI VERSO DESTRA →" !important;
+        display: block;
+        margin-left: auto;
+        color: #d6b77a;
+        font-size: 10px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    .table-wrap {
+        overflow-x: scroll !important;
+        scrollbar-width: auto;
+        scrollbar-color: #8993a3 #171e29;
+    }
+
+    .table-wrap::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .table-wrap::-webkit-scrollbar-thumb {
+        background: #8993a3;
+        border-radius: 10px;
+    }
+}
+
+    
 </style>
 </head>
 <body>
