@@ -211,6 +211,21 @@ footer {
     }
 }
 
+    .scroll-hint {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .scroll-hint {
+        display: block;
+        color: #d6b77a;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-align: right;
+        margin: 0 4px 9px;
+    }
+}
+
     
 </style>
 </head>
@@ -230,12 +245,13 @@ footer {
         <div class="status" id="status" aria-live="polite">Caricamento dei risultati…</div>
         <button id="refresh" type="button" onclick="loadData()">Aggiorna</button>
     </div>
-    <div class="scroll-hint">← SCORRI A DESTRA PER VEDERE TUTTI I DATI →</div>
+    
     <section class="market">
         <div class="market-heading">
             <h2>USA</h2>
             <span class="count" id="usa-count">0 titoli</span>
         </div>
+        <div class="scroll-hint">← SCORRI A DESTRA PER VEDERE TUTTI I DATI →</div>
         <div class="table-wrap">
             <table>
                 <thead><tr>
@@ -251,6 +267,7 @@ footer {
             <h2>EUROPA</h2>
             <span class="count" id="eu-count">0 titoli</span>
         </div>
+        <div class="scroll-hint">← SCORRI A DESTRA PER VEDERE TUTTI I DATI →</div>
         <div class="table-wrap">
             <table>
                 <thead><tr>
