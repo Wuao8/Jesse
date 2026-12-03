@@ -99,10 +99,34 @@ button:disabled { opacity: .55; cursor: wait; }
 }
 .count { color: #77869a; font-size: 12px; }
 .table-wrap {
+    position: relative;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
     border: 1px solid var(--line);
     border-radius: 8px;
     background: rgba(23, 30, 41, .55);
+}
+
+@media (max-width: 560px) {
+    .market-heading::after {
+        content: "SCORRI →";
+        margin-left: auto;
+        color: #8993a3;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .table-wrap::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 22px;
+        pointer-events: none;
+        background: linear-gradient(to right, transparent, rgba(16, 20, 28, .85));
+    }
 }
 table { width: 100%; border-collapse: collapse; min-width: 620px; }
 th, td {
