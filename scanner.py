@@ -106,6 +106,7 @@ def get_eur_rate(currency):
         return None
 
 
+
 def check_signals(df):
     if df is None or len(df) < 60:
         return None
@@ -139,10 +140,24 @@ def check_signals(df):
         and macd.iloc[-1] > signal.iloc[-1]
     )
 
-    if macd_cross:
+    # NUOVO MASSIMO A 21 SEDUTE
+    high = df["High"].dropna()
+
+    if len(high) < 22:
+        return None
+
+    previous_high = high.iloc[-22:-1].max()
+
+    new_monthly_high = (
+        float(close.iloc[-1]) > float(previous_high)
+    )
+
+    # CONDIZIONI FINALI
+    if macd_cross and new_monthly_high:
         return float(close.iloc[-1])
 
     return None
+
 
 
 def main():
