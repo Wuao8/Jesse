@@ -177,6 +177,10 @@ footer {
     header { gap: 14px; }
     .portrait { width: 68px; height: 68px; flex-basis: 68px; }
     .toolbar { align-items: flex-start; }
+    .crypto-button,
+    .options-button {
+        margin-top: 5px;
+    }
     .status { font-size: 12px; }
     button { padding: 8px 10px; }
     th, td { padding: 12px 11px; }
@@ -230,6 +234,21 @@ footer {
     vertical-align: baseline;
 }
 
+
+  .options-button {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 5px 9px;
+    background: #A78BFA;
+    color: #000;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: normal;
+    vertical-align: baseline;
+}
+
     
 </style>
 </head>
@@ -245,11 +264,19 @@ footer {
         </div>
     </header>
 
-    <div class="toolbar">
-        <div class="status" id="status" aria-live="polite">Caricamento dei risultati…</div>
-        <button id="refresh" type="button" onclick="loadData()">Aggiorna</button>
-        <a href="https://wuao8.github.io/Jesse-Crypto/" class="crypto-button">CRYPTO</a>
+   <div class="toolbar">
+    <div class="status" id="status" aria-live="polite">
+        Caricamento dei risultati…
     </div>
+
+    <button id="refresh" type="button" onclick="loadData()">Aggiorna</button>
+
+    <a href="https://wuao8.github.io/Jesse-Crypto/"
+       class="crypto-button">CRYPTO</a>
+
+    <a href="https://wuao8.github.io/jesse-options-screener/"
+       class="options-button">OPTIONS</a>
+</div>
     
     <section class="market">
         <div class="market-heading">
