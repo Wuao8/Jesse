@@ -278,28 +278,34 @@ footer {
 <body>
 <div class="container">
 
-    <header>
-        <img class="portrait" src="jessepic.png" alt="Ritratto di Jesse Livermore">
-        <div>
-            <h1 class="brand-name">JESSE</h1>
-            <p class="subtitle">Stock Screener</p>
-            <p class="disclaimer">Titoli interessanti della settimana<br>Nessun consiglio finanziario</p>     
-        </div>
-    </header>
+   
+<header>
+    <img class="portrait" src="jessepic.png" alt="Ritratto di Jesse Livermore">
 
-   <div class="toolbar">
+    <div>
+        <h1 class="brand-name">JESSE</h1>
+        <p class="subtitle">Stock Screener</p>
+        <p class="disclaimer">
+            Titoli interessanti della settimana<br>
+            Nessun consiglio finanziario
+        </p>
+    </div>
+</header>
+
+
+   
+<div class="toolbar">
+
     <div class="status" id="status" aria-live="polite">
         Caricamento dei risultati…
     </div>
 
-    <button id="refresh" type="button" onclick="loadData()">Aggiorna</button>
+    <button id="refresh" type="button" onclick="loadData()">
+        Aggiorna
+    </button>
 
-    <a href="https://wuao8.github.io/Jesse-Crypto/"
-       class="crypto-button">CRYPTO</a>
-
-    <a href="https://wuao8.github.io/jesse-options-screener/"
-       class="options-button">OPTIONS</a>
 </div>
+
     
     <section class="market">
         <div class="market-heading">
