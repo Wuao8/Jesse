@@ -1,70 +1,92 @@
 {
-  "updated": "2026-12-11T14:45:26.814262+00:00",
-  "total_found": 52167,
-  "checked": 52167,
+  "updated": "2026-12-12T15:01:45.617412+00:00",
+  "total_found": 51759,
+  "checked": 51759,
   "errors": 0,
   "failed_regions": [
     "us",
-    "fr"
+    "de",
+    "fr",
+    "it"
   ],
   "complete": false,
   "results": [
     {
-      "symbol": "VSNT",
+      "symbol": "UPBD",
+      "name": "Upbound Group, Inc.",
+      "currency": "USD",
+      "price": 31.78,
+      "price_eur": 29.53,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "SMID",
+      "name": "Smith-Midland Corporation",
+      "currency": "USD",
+      "price": 27.8,
+      "price_eur": 25.83,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "RGCO",
+      "name": "RGC Resources, Inc.",
+      "currency": "USD",
+      "price": 25.36,
+      "price_eur": 23.56,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "PRMRY",
+      "name": "Paramount Resources Ltd.",
+      "currency": "USD",
+      "price": 20.7,
+      "price_eur": 19.23,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "MCBK",
+      "name": "Madison County Financial, Inc.",
+      "currency": "USD",
+      "price": 33.68,
+      "price_eur": 31.3,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "X06.MU",
       "name": "Versant Media Group, Inc.",
-      "currency": "USD",
-      "price": 37.72,
-      "price_eur": 34.82,
-      "date": "2026-12-10",
-      "ema20": null,
-      "macd": true
-    },
-    {
-      "symbol": "MSUXF",
-      "name": "MISUMI Group Inc.",
-      "currency": "USD",
-      "price": 23.07,
-      "price_eur": 21.3,
-      "date": "2026-12-10",
-      "ema20": null,
-      "macd": true
-    },
-    {
-      "symbol": "HVPEL.XC",
-      "name": "HarbourVest Global Private Equity Ltd.",
-      "currency": "GBp",
-      "price": 3242.5,
-      "price_eur": 38.8,
-      "date": "2026-12-11",
-      "ema20": null,
-      "macd": true
-    },
-    {
-      "symbol": "HRIL.XC",
-      "name": "Herald Investment Trust PLC",
-      "currency": "GBp",
-      "price": 2605.0,
-      "price_eur": 31.17,
-      "date": "2026-12-11",
-      "ema20": null,
-      "macd": true
-    },
-    {
-      "symbol": "ASLL.XC",
-      "name": "Aberforth Smaller Companies Trust Plc",
-      "currency": "GBp",
-      "price": 1828.0,
-      "price_eur": 21.87,
-      "date": "2026-12-11",
-      "ema20": null,
-      "macd": true
-    },
-    {
-      "symbol": "STSL.AS",
-      "name": "Leverage Shares -1x Tesla ETP Securities",
       "currency": "EUR",
-      "price": 21.29,
-      "price_eur": 21.29,
+      "price": 34.8,
+      "price_eur": 34.8,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "X06.F",
+      "name": "Versant Media Group, Inc.",
+      "currency": "EUR",
+      "price": 34.6,
+      "price_eur": 34.6,
+      "date": "2026-12-11",
+      "ema20": null,
+      "macd": true
+    },
+    {
+      "symbol": "X06.DU",
+      "name": "Versant Media Group Inc",
+      "currency": "EUR",
+      "price": 34.4,
+      "price_eur": 34.4,
       "date": "2026-12-11",
       "ema20": null,
       "macd": true
@@ -73,8 +95,8 @@
       "symbol": "RYA.IR",
       "name": "Ryanair Holdings plc",
       "currency": "EUR",
-      "price": 26.53,
-      "price_eur": 26.53,
+      "price": 27.35,
+      "price_eur": 27.35,
       "date": "2026-12-11",
       "ema20": null,
       "macd": true
